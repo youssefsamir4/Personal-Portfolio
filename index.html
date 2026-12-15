@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="assets/brand/ys-seal-cream.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -36,6 +36,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language to Arabic" title="التبديل إلى العربية">عربي</button>
         <a class="btn btn-coral nav-cta" href="https://wa.me/201024731673" target="_blank" rel="noopener noreferrer">Let's talk ↗</a>
         <button class="btn-icon menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
       </div>
@@ -63,19 +64,19 @@
         <!-- Creator Social Accounts -->
         <div class="hero-socials reveal" aria-label="Social media accounts">
           <a class="social-chip" href="https://www.instagram.com/youssefsamirrrrr" target="_blank" rel="noopener noreferrer">
-            <svg class="soc-icon ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>@youssefsamirrrrr ↗
+            <svg class="soc-icon ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><bdi>@youssefsamirrrrr</bdi> ↗
           </a>
           <a class="social-chip" href="https://www.instagram.com/samirtalksss/" target="_blank" rel="noopener noreferrer">
-            <svg class="soc-icon ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>@samirtalksss ↗
+            <svg class="soc-icon ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><bdi>@samirtalksss</bdi> ↗
           </a>
           <a class="social-chip" href="https://www.tiktok.com/@youssefsamirrr?lang=en" target="_blank" rel="noopener noreferrer">
-            <svg class="soc-icon tt" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.5 2.4 2.1 4.1 4.5 4.4v3.1a7.4 7.4 0 0 1-4.5-1.5v6.4a5.8 5.8 0 1 1-5-5.7v3.2a2.7 2.7 0 1 0 2 2.6V3h3z" fill="currentColor"/></svg>@youssefsamirrr ↗
+            <svg class="soc-icon tt" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.5 2.4 2.1 4.1 4.5 4.4v3.1a7.4 7.4 0 0 1-4.5-1.5v6.4a5.8 5.8 0 1 1-5-5.7v3.2a2.7 2.7 0 1 0 2 2.6V3h3z" fill="currentColor"/></svg><bdi>@youssefsamirrr</bdi> ↗
           </a>
           <a class="social-chip" href="https://www.tiktok.com/@samirtalkss?lang=en" target="_blank" rel="noopener noreferrer">
-            <svg class="soc-icon tt" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.5 2.4 2.1 4.1 4.5 4.4v3.1a7.4 7.4 0 0 1-4.5-1.5v6.4a5.8 5.8 0 1 1-5-5.7v3.2a2.7 2.7 0 1 0 2 2.6V3h3z" fill="currentColor"/></svg>@samirtalkss ↗
+            <svg class="soc-icon tt" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.5 2.4 2.1 4.1 4.5 4.4v3.1a7.4 7.4 0 0 1-4.5-1.5v6.4a5.8 5.8 0 1 1-5-5.7v3.2a2.7 2.7 0 1 0 2 2.6V3h3z" fill="currentColor"/></svg><bdi>@samirtalkss</bdi> ↗
           </a>
           <a class="social-chip" href="https://www.linkedin.com/in/youssefkhodeir/" target="_blank" rel="noopener noreferrer">
-            <svg class="soc-icon li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3A1.5 1.5 0 0 0 3 4.5v15A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 19.5 3h-15zM8.3 18H5.8v-7.8h2.5V18zM7 9.1A1.45 1.45 0 1 1 7 6.2a1.45 1.45 0 0 1 0 2.9zM18.2 18h-2.5v-4.1c0-1-.4-1.7-1.3-1.7-.7 0-1.1.5-1.3 1-.1.2-.1.4-.1.7V18h-2.5v-7.8h2.4v1.1c.3-.5 1-1.3 2.3-1.3 1.7 0 3 1.1 3 3.5V18z" fill="currentColor"/></svg>/in/youssefkhodeir ↗
+            <svg class="soc-icon li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3A1.5 1.5 0 0 0 3 4.5v15A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 19.5 3h-15zM8.3 18H5.8v-7.8h2.5V18zM7 9.1A1.45 1.45 0 1 1 7 6.2a1.45 1.45 0 0 1 0 2.9zM18.2 18h-2.5v-4.1c0-1-.4-1.7-1.3-1.7-.7 0-1.1.5-1.3 1-.1.2-.1.4-.1.7V18h-2.5v-7.8h2.4v1.1c.3-.5 1-1.3 2.3-1.3 1.7 0 3 1.1 3 3.5V18z" fill="currentColor"/></svg><bdi>/in/youssefkhodeir</bdi> ↗
           </a>
         </div>
 
@@ -317,15 +318,15 @@
         </a>
         <a class="contact-pill" href="tel:+201024731673">
           <small>Phone</small>
-          <span>+20 102 473 1673 ↗</span>
+          <span><bdi dir="ltr">+20 102 473 1673</bdi> ↗</span>
         </a>
       </div>
 
       <div class="footer-socials">
-        <a class="social-chip" href="https://www.instagram.com/youssefsamirrrrr" target="_blank" rel="noopener noreferrer"><svg class="soc-icon ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>@youssefsamirrrrr ↗</a>
-        <a class="social-chip" href="https://www.instagram.com/samirtalksss/" target="_blank" rel="noopener noreferrer"><svg class="soc-icon ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>@samirtalksss ↗</a>
-        <a class="social-chip" href="https://www.tiktok.com/@youssefsamirrr?lang=en" target="_blank" rel="noopener noreferrer"><svg class="soc-icon tt" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.5 2.4 2.1 4.1 4.5 4.4v3.1a7.4 7.4 0 0 1-4.5-1.5v6.4a5.8 5.8 0 1 1-5-5.7v3.2a2.7 2.7 0 1 0 2 2.6V3h3z" fill="currentColor"/></svg>@youssefsamirrr ↗</a>
-        <a class="social-chip" href="https://www.tiktok.com/@samirtalkss?lang=en" target="_blank" rel="noopener noreferrer"><svg class="soc-icon tt" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.5 2.4 2.1 4.1 4.5 4.4v3.1a7.4 7.4 0 0 1-4.5-1.5v6.4a5.8 5.8 0 1 1-5-5.7v3.2a2.7 2.7 0 1 0 2 2.6V3h3z" fill="currentColor"/></svg>@samirtalkss ↗</a>
+        <a class="social-chip" href="https://www.instagram.com/youssefsamirrrrr" target="_blank" rel="noopener noreferrer"><svg class="soc-icon ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><bdi>@youssefsamirrrrr</bdi> ↗</a>
+        <a class="social-chip" href="https://www.instagram.com/samirtalksss/" target="_blank" rel="noopener noreferrer"><svg class="soc-icon ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><bdi>@samirtalksss</bdi> ↗</a>
+        <a class="social-chip" href="https://www.tiktok.com/@youssefsamirrr?lang=en" target="_blank" rel="noopener noreferrer"><svg class="soc-icon tt" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.5 2.4 2.1 4.1 4.5 4.4v3.1a7.4 7.4 0 0 1-4.5-1.5v6.4a5.8 5.8 0 1 1-5-5.7v3.2a2.7 2.7 0 1 0 2 2.6V3h3z" fill="currentColor"/></svg><bdi>@youssefsamirrr</bdi> ↗</a>
+        <a class="social-chip" href="https://www.tiktok.com/@samirtalkss?lang=en" target="_blank" rel="noopener noreferrer"><svg class="soc-icon tt" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.5 2.4 2.1 4.1 4.5 4.4v3.1a7.4 7.4 0 0 1-4.5-1.5v6.4a5.8 5.8 0 1 1-5-5.7v3.2a2.7 2.7 0 1 0 2 2.6V3h3z" fill="currentColor"/></svg><bdi>@samirtalkss</bdi> ↗</a>
       </div>
 
       <div class="footer-meta">
@@ -357,6 +358,7 @@
 
   <script src="animator.js"></script>
   <script src="data.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

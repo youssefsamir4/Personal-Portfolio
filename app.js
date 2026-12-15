@@ -2,6 +2,12 @@
   const data = window.PORTFOLIO_DATA;
   if (!data) return;
 
+  const i18n = window.PORTFOLIO_I18N && window.PORTFOLIO_I18N.ar;
+  let currentLang = 'en';
+  try {
+    if (localStorage.getItem('ys_lang') === 'ar') currentLang = 'ar';
+  } catch (_) {}
+
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -19,7 +25,10 @@
   $('marquee-toggle').addEventListener('click', (e) => {
     const paused = $('marquee-window').classList.toggle('paused');
     e.currentTarget.setAttribute('aria-pressed', String(paused));
-    e.currentTarget.textContent = paused ? 'Play' : 'Pause';
+    const ar = currentLang === 'ar' && i18n;
+    e.currentTarget.textContent = ar
+      ? (paused ? i18n.brands.play : i18n.brands.pause)
+      : (paused ? 'Play' : 'Pause');
   });
 
   function fastScrollTrack(track, delta) {
@@ -298,22 +307,34 @@
   })();
 
   /* 3. Bento Case Studies */
-  $('work-grid').innerHTML = data.projects.map((p, i) => `
-    <button type="button" class="bento-card" data-project="${i}" aria-label="View ${esc(p.title)}">
-      <div>
-        <div class="bento-top">
-          <span class="bento-chip">${esc(p.tag)}</span>
-          <span aria-hidden="true">↗</span>
+  const renderProjects = () => {
+    const ar = currentLang === 'ar' && i18n;
+    const activeFilter = ($('work-filters').querySelector('button.active') || {}).dataset?.filter || 'all';
+    $('work-grid').innerHTML = data.projects.map((p, i) => {
+      const tr = ar && i18n.projects[i];
+      const title = tr ? tr.title : p.title;
+      const tag = tr ? tr.tag : p.tag;
+      const summary = tr ? tr.summary : p.summary;
+      const stat = tr ? tr.stat : p.stat;
+      const foot = ar ? i18n.bentoFoot : 'View brief';
+      return `
+      <button type="button" class="bento-card" data-project="${i}" aria-label="View ${esc(title)}" ${activeFilter !== 'all' && !p.cat.includes(activeFilter) ? 'hidden' : ''}>
+        <div>
+          <div class="bento-top">
+            <span class="bento-chip">${esc(tag)}</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>${esc(title)}</h3>
+          <p>${esc(summary)}</p>
         </div>
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.summary)}</p>
-      </div>
-      <div class="bento-foot">
-        <span>${esc(p.stat)}</span>
-        <span>View brief</span>
-      </div>
-    </button>
-  `).join('');
+        <div class="bento-foot">
+          <span>${esc(stat)}</span>
+          <span>${esc(foot)}</span>
+        </div>
+      </button>`;
+    }).join('');
+  };
+  renderProjects();
 
   $('work-filters').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-filter]');
@@ -331,20 +352,27 @@
   });
 
   /* 4. Compact Tabbed Resume */
+  let activeResTab = 'journey';
   const renderResumeTab = (key) => {
+    activeResTab = key;
     const panel = $('resume-panel');
+    const ar = currentLang === 'ar' && i18n;
     if (key === 'journey') {
-      panel.innerHTML = data.jobs.map((j, i) => `
+      panel.innerHTML = data.jobs.map((j, i) => {
+        const tr = ar && i18n.jobs[i];
+        return `
         <button type="button" class="resume-row" data-job="${i}">
           <div>
-            <b>${esc(j.company)}</b>
-            <span>${esc(j.role)}</span>
+            <b>${esc(tr ? tr.company : j.company)}</b>
+            <span>${esc(tr ? tr.role : j.role)}</span>
           </div>
-          <small>${esc(j.date)}</small>
-        </button>
-      `).join('');
+          <small>${esc(tr ? tr.date : j.date)}</small>
+        </button>`;
+      }).join('');
     } else if (key === 'skills') {
-      panel.innerHTML = data.skills.map((s) => `
+      const skills = ar ? i18n.skills : data.skills;
+      const certsTitle = ar ? i18n.certsTitle : 'Certifications (2023–2024)';
+      panel.innerHTML = skills.map((s) => `
         <div class="resume-row">
           <div>
             <b>${esc(s.group)}</b>
@@ -354,13 +382,14 @@
       `).join('') + `
         <div class="resume-row">
           <div>
-            <b>Certifications (2023–2024)</b>
+            <b>${esc(certsTitle)}</b>
             <span>${data.certs.map(esc).join(' · ')}</span>
           </div>
         </div>
       `;
     } else {
-      panel.innerHTML = data.education.map((ed) => `
+      const edList = ar ? i18n.education : data.education;
+      panel.innerHTML = edList.map((ed) => `
         <div class="resume-row">
           <div>
             <b>${esc(ed.title)}</b>
@@ -396,8 +425,11 @@
   });
 
   /* 5. Archive Tabs */
+  let activeLibTab = 'ugc';
   const renderLibrary = (key) => {
+    activeLibTab = key;
     const box = $('library-panel');
+    const ar = currentLang === 'ar' && i18n;
     if (key === 'ugc' || key === 'strategy') {
       box.innerHTML = `<div class="lib-grid">${data.library[key].map((c) => `
         <a class="lib-card" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">
@@ -405,13 +437,14 @@
           <span aria-hidden="true">↗</span>
         </a>
       `).join('')}</div>`;
-    } else if (key === 'ieee') {
+    } else {
       const ieee = data.library.ieee;
+      const lbl = ar ? i18n.libLabels : { tiktok: 'TikTok Reels', instagram: 'Instagram Posts', reel: 'Reel', post: 'Post' };
       box.innerHTML = `
-        <div class="lib-label">TikTok Reels (${ieee.tiktok.length})</div>
-        <div class="lib-chips">${ieee.tiktok.map((u, i) => `<a class="lib-chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Reel ${i + 1} ↗</a>`).join('')}</div>
-        <div class="lib-label">Instagram Posts (${ieee.instagram.length})</div>
-        <div class="lib-chips">${ieee.instagram.map((u, i) => `<a class="lib-chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Post ${i + 1} ↗</a>`).join('')}</div>
+        <div class="lib-label">${esc(lbl.tiktok)} (${ieee.tiktok.length})</div>
+        <div class="lib-chips">${ieee.tiktok.map((u, i) => `<a class="lib-chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(lbl.reel)} ${i + 1} ↗</a>`).join('')}</div>
+        <div class="lib-label">${esc(lbl.instagram)} (${ieee.instagram.length})</div>
+        <div class="lib-chips">${ieee.instagram.map((u, i) => `<a class="lib-chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(lbl.post)} ${i + 1} ↗</a>`).join('')}</div>
       `;
     }
   };
@@ -613,10 +646,11 @@
         if (gk && gk !== activeGuide) {
           activeGuide = gk;
           navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${gk === 'hero' ? 'home' : gk === 'collabs' ? 'brand-collabs' : gk === 'copy' ? 'copywriting' : gk}`));
-          if (roamingWhisper && SECTION_TIPS[gk]) roamingWhisper.textContent = SECTION_TIPS[gk];
+          const tipText = (currentLang === 'ar' && i18n) ? i18n.charWidget.tips[gk] : SECTION_TIPS[gk];
+          if (roamingWhisper && tipText) roamingWhisper.textContent = tipText;
           if (roamingAnimator && !reducedMotion) {
             const briefPose = gk === 'brands' || gk === 'copy' ? 'inspect' : (gk === 'contact' ? 'wave' : null);
-            if (briefPose) reactCompanion(SECTION_TIPS[gk], gk, null, briefPose);
+            if (briefPose) reactCompanion(tipText, gk, null, briefPose);
           }
         }
       });
@@ -637,19 +671,21 @@
   }
 
   function openCollabPopup(trigger) {
-    openModal("Let's Collaborate", `
+    const ar = currentLang === 'ar' && i18n;
+    const cw = ar ? i18n.charWidget : null;
+    openModal(cw ? cw.popupEyebrow : "Let's Collaborate", `
       <div class="collab-popup">
         <div class="collab-popup-stage">
           <canvas class="popup-char-canvas" id="popup-char-canvas" width="260" height="310" aria-label="Youssef in thumbs-up pose"></canvas>
         </div>
         <div class="collab-popup-copy">
-          <h2 id="modal-title">Let's work together!</h2>
-          <p>Got a brand campaign, viral reel series, or sharp copywriting brief? Text me directly on WhatsApp and let's make something unignorable.</p>
+          <h2 id="modal-title">${esc(cw ? cw.popupTitle : "Let's work together!")}</h2>
+          <p>${esc(cw ? cw.popupDesc : "Got a brand campaign, viral reel series, or sharp copywriting brief? Text me directly on WhatsApp and let's make something unignorable.")}</p>
           <div class="collab-popup-actions">
             <a class="btn btn-whatsapp" href="https://wa.me/201024731673" target="_blank" rel="noopener noreferrer">
-              Text me on WhatsApp ↗
+              ${esc(cw ? cw.popupCta : "Text me on WhatsApp ↗")}
             </a>
-            <span class="wa-number-note">+20 102 473 1673</span>
+            <span class="wa-number-note"><bdi dir="ltr">+20 102 473 1673</bdi></span>
           </div>
         </div>
       </div>
@@ -768,14 +804,167 @@
   };
 
   $('copy-email').addEventListener('click', async () => {
+    const ar = currentLang === 'ar' && i18n;
     try {
       await navigator.clipboard.writeText('youssef.khodeirr@gmail.com');
-      toast('Email copied!');
-      reactCompanion('Email copied — talk soon!', 'contact');
+      toast(ar ? i18n.toastEmailCopied : 'Email copied!');
+      reactCompanion(ar ? 'تم نسخ الإيميل — كلمني قريباً!' : 'Email copied — talk soon!', 'contact');
     } catch (_) {
       toast('youssef.khodeirr@gmail.com');
     }
   });
 
   $('backtop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' }));
+
+  /* 10. Arabic / English Translation Switcher */
+  (() => {
+    const toggle = $('lang-toggle');
+    if (!toggle || !i18n) return;
+
+    const q = (sel) => document.querySelector(sel);
+    const cache = new Map();
+    const saveEn = (key, el, isHtml = false) => {
+      if (!el || cache.has(key)) return;
+      cache.set(key, isHtml ? el.innerHTML : el.textContent);
+    };
+
+    // Snapshot original English copy cleanly once
+    saveEn('pageTitle', q('title'));
+    saveEn('skip', q('.skip-link'));
+    navLinks.forEach((a) => saveEn(`nav:${a.getAttribute('href')}`, a));
+    saveEn('navCta', q('.nav-cta'));
+    saveEn('heroTitle', q('.hero-title'), true);
+    saveEn('heroSub', q('.hero-sub'));
+    saveEn('ctaReels', q('.hero-cta-row a[href="#reels"]'));
+    saveEn('ctaWa', q('.hero-cta-row a[href*="wa.me"]'));
+    saveEn('ctaCv', q('.hero-cta-row .cv-btn'));
+    saveEn('kpiViews', q('.sticker-left .sticker-label'));
+    saveEn('kpiClients', q('.sticker-right .sticker-label'));
+    saveEn('heroPill', q('.sticker-pill span:last-child'));
+    saveEn('brandsTitle', q('.brands-title'));
+    saveEn('reelsH2', q('#reels .section-header h2'), true);
+    saveEn('collabsH2', q('#brand-collabs .section-header h2'), true);
+    saveEn('copyH2', q('#copywriting .section-header h2'), true);
+    saveEn('workH2', q('#work .section-header h2'), true);
+    saveEn('aboutH2', q('#about .section-header h2'), true);
+    saveEn('archiveH2', q('#archive .section-header h2'), true);
+    document.querySelectorAll('#reel-filters button').forEach((b) => saveEn(`f:reel:${b.dataset.reelCat}`, b));
+    document.querySelectorAll('#collab-filters button').forEach((b) => saveEn(`f:collab:${b.dataset.collabCat}`, b));
+    saveEn('f:copyAll', q('#copy-filters button[data-copy-cat="all"]'));
+    document.querySelectorAll('#work-filters button').forEach((b) => saveEn(`f:work:${b.dataset.filter}`, b));
+    document.querySelectorAll('#resume-tabs button').forEach((b) => saveEn(`f:res:${b.dataset.res}`, b));
+    document.querySelectorAll('#library-tabs button').forEach((b) => saveEn(`f:lib:${b.dataset.lib}`, b));
+    document.querySelectorAll('#work .kpi-tile span').forEach((s, idx) => saveEn(`wkpi:${idx}`, s));
+    saveEn('aboutSpeech', q('#inline-speech'), true);
+    saveEn('aboutTag', q('#inline-character .wa-mini-tag'));
+    document.querySelectorAll('#character-prompts button').forEach((b, idx) => {
+      saveEn(`pr:${idx}:label`, b);
+      cache.set(`pr:${idx}:reply`, b.dataset.reply);
+    });
+    saveEn('footH', q('.footer-copy h2'), true);
+    saveEn('footEmail', q('.footer-actions a[href^="mailto:"]'));
+    saveEn('footCv', q('.footer-actions .cv-btn'));
+    saveEn('footEmailSmall', q('#copy-email small'));
+    saveEn('footLiSmall', q('a[href*="linkedin.com"].contact-pill small'), true);
+    saveEn('footPhoneSmall', q('a[href^="tel:"].contact-pill small'));
+    saveEn('footCopy', q('.footer-meta > span'));
+    saveEn('footBack', $('backtop'));
+    saveEn('charTag', q('#roaming-mini .wa-mini-tag'));
+
+    const set = (key, el, val, isHtml = false) => {
+      if (!el || val === undefined) return;
+      if (isHtml) el.innerHTML = val;
+      else el.textContent = val;
+    };
+
+    const applyLanguage = (lang) => {
+      currentLang = lang;
+      const ar = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      try { localStorage.setItem('ys_lang', lang); } catch (_) {}
+
+      toggle.textContent = ar ? i18n.toggleLabel : 'عربي';
+      toggle.setAttribute('aria-label', ar ? i18n.toggleAria : 'Switch language to Arabic');
+      toggle.title = ar ? i18n.toggleTitle : 'التبديل إلى العربية';
+
+      set('pageTitle', q('title'), ar ? i18n.pageTitle : cache.get('pageTitle'));
+      set('skip', q('.skip-link'), ar ? i18n.skip : cache.get('skip'));
+      navLinks.forEach((a) => {
+        const href = a.getAttribute('href');
+        set(`nav:${href}`, a, ar ? i18n.nav[href] : cache.get(`nav:${href}`));
+      });
+      set('navCta', q('.nav-cta'), ar ? i18n.nav.cta : cache.get('navCta'));
+
+      set('heroTitle', q('.hero-title'), ar ? i18n.hero.title : cache.get('heroTitle'), true);
+      set('heroSub', q('.hero-sub'), ar ? i18n.hero.sub : cache.get('heroSub'));
+      set('ctaReels', q('.hero-cta-row a[href="#reels"]'), ar ? i18n.hero.ctaReels : cache.get('ctaReels'));
+      set('ctaWa', q('.hero-cta-row a[href*="wa.me"]'), ar ? i18n.hero.ctaWa : cache.get('ctaWa'));
+      set('ctaCv', q('.hero-cta-row .cv-btn'), ar ? i18n.hero.ctaCv : cache.get('ctaCv'));
+      set('kpiViews', q('.sticker-left .sticker-label'), ar ? i18n.hero.kpiViewsLabel : cache.get('kpiViews'));
+      set('kpiClients', q('.sticker-right .sticker-label'), ar ? i18n.hero.kpiClientsLabel : cache.get('kpiClients'));
+      set('heroPill', q('.sticker-pill span:last-child'), ar ? i18n.hero.pill : cache.get('heroPill'));
+
+      set('brandsTitle', q('.brands-title'), ar ? i18n.brands.title : cache.get('brandsTitle'));
+      const marqueePaused = $('marquee-window').classList.contains('paused');
+      $('marquee-toggle').textContent = ar
+        ? (marqueePaused ? i18n.brands.play : i18n.brands.pause)
+        : (marqueePaused ? 'Play' : 'Pause');
+
+      set('reelsH2', q('#reels .section-header h2'), ar ? i18n.sections.reelsH2 : cache.get('reelsH2'), true);
+      set('collabsH2', q('#brand-collabs .section-header h2'), ar ? i18n.sections.collabsH2 : cache.get('collabsH2'), true);
+      set('copyH2', q('#copywriting .section-header h2'), ar ? i18n.sections.copyH2 : cache.get('copyH2'), true);
+      set('workH2', q('#work .section-header h2'), ar ? i18n.sections.workH2 : cache.get('workH2'), true);
+      set('aboutH2', q('#about .section-header h2'), ar ? i18n.sections.aboutH2 : cache.get('aboutH2'), true);
+      set('archiveH2', q('#archive .section-header h2'), ar ? i18n.sections.archiveH2 : cache.get('archiveH2'), true);
+
+      document.querySelectorAll('#reel-filters button').forEach((b) => set('', b, ar ? i18n.filters.reel[b.dataset.reelCat] : cache.get(`f:reel:${b.dataset.reelCat}`)));
+      document.querySelectorAll('#collab-filters button').forEach((b) => set('', b, ar ? i18n.filters.collab[b.dataset.collabCat] : cache.get(`f:collab:${b.dataset.collabCat}`)));
+      set('', q('#copy-filters button[data-copy-cat="all"]'), ar ? i18n.filters.copyAll : cache.get('f:copyAll'));
+      document.querySelectorAll('#work-filters button').forEach((b) => set('', b, ar ? i18n.filters.work[b.dataset.filter] : cache.get(`f:work:${b.dataset.filter}`)));
+      document.querySelectorAll('#resume-tabs button').forEach((b) => set('', b, ar ? i18n.filters.res[b.dataset.res] : cache.get(`f:res:${b.dataset.res}`)));
+      document.querySelectorAll('#library-tabs button').forEach((b) => set('', b, ar ? i18n.filters.lib[b.dataset.lib] : cache.get(`f:lib:${b.dataset.lib}`)));
+
+      document.querySelectorAll('#work .kpi-tile span').forEach((s, idx) => set('', s, ar ? i18n.kpis[idx] : cache.get(`wkpi:${idx}`)));
+
+      set('aboutSpeech', q('#inline-speech'), ar ? `<p>${i18n.about.defaultSpeech}</p>` : cache.get('aboutSpeech'), true);
+      set('aboutTag', q('#inline-character .wa-mini-tag'), ar ? i18n.about.charTag : cache.get('aboutTag'));
+      document.querySelectorAll('#character-prompts button').forEach((b, idx) => {
+        const p = i18n.about.prompts[idx];
+        b.textContent = ar && p ? p.label : cache.get(`pr:${idx}:label`);
+        b.dataset.reply = ar && p ? p.reply : cache.get(`pr:${idx}:reply`);
+      });
+
+      set('footH', q('.footer-copy h2'), ar ? i18n.footer.heading : cache.get('footH'), true);
+      set('footEmail', q('.footer-actions a[href^="mailto:"]'), ar ? i18n.footer.emailBtn : cache.get('footEmail'));
+      set('footCv', q('.footer-actions .cv-btn'), ar ? i18n.footer.cvBtn : cache.get('footCv'));
+      set('footEmailSmall', q('#copy-email small'), ar ? i18n.footer.emailSmall : cache.get('footEmailSmall'));
+      const liSmall = q('a[href*="linkedin.com"].contact-pill small');
+      if (liSmall) {
+        const svg = liSmall.querySelector('svg');
+        const svgHtml = svg ? svg.outerHTML : '';
+        liSmall.innerHTML = ar ? `${svgHtml}${esc(i18n.footer.linkedinSmall)}` : cache.get('footLiSmall');
+      }
+      set('footPhoneSmall', q('a[href^="tel:"].contact-pill small'), ar ? i18n.footer.phoneSmall : cache.get('footPhoneSmall'));
+      set('footCopy', q('.footer-meta > span'), ar ? i18n.footer.copy : cache.get('footCopy'));
+      set('footBack', $('backtop'), ar ? i18n.footer.backTop : cache.get('footBack'));
+
+      set('charTag', q('#roaming-mini .wa-mini-tag'), ar ? i18n.charWidget.tag : cache.get('charTag'));
+      if (roamingWhisper) {
+        roamingWhisper.textContent = ar
+          ? (i18n.charWidget.tips[activeGuide] || i18n.charWidget.tips.hero)
+          : (SECTION_TIPS[activeGuide] || SECTION_TIPS.hero);
+      }
+
+      renderProjects();
+      renderResumeTab(activeResTab);
+      renderLibrary(activeLibTab);
+    };
+
+    toggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+
+    if (currentLang === 'ar') applyLanguage('ar');
+  })();
 })();
